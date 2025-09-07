@@ -1,11 +1,8 @@
-cmake_minimum_required(VERSION 3.10) 
-project(Compiler LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.10) project(LexerProject LANGUAGES CXX)
 
-Set C++standard to C++17 for regex support
+Set C++ standard to C++17 for regex support
 
-set(CMAKE_CXX_STANDARD 17) 
-set(CMAKE_CXX_STANDARD_REQUIRED ON) 
-set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 17) set(CMAKE_CXX_STANDARD_REQUIRED ON) set(CMAKE_CXX_EXTENSIONS OFF)
 
 Include directories
 
@@ -13,13 +10,13 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 
 Source files for the main executable
 
-set(SOURCE_FILES src/main.cpp src/Patterns.cpp src/Lexer.cpp src/TokenUtils.cpp )
+set(SOURCE_FILES src/main.cpp src/lexer.cpp src/pattern.cpp src/token.cpp )
 
 Create the main executable
 
 add_executable(lexer ${SOURCE_FILES})
 
-Ensure the compiler links against the standard library (should be automatic, but explicit for clarity)
+Ensure the compiler links against the standard library
 
 target_link_libraries(lexer PRIVATE stdc++)
 
@@ -29,17 +26,17 @@ enable_testing()
 
 set(TEST_SOURCE_FILES
 
-src/Patterns.cpp
+src/lexer.cpp
 
-src/Lexer.cpp
+src/pattern.cpp
 
-src/TokenUtils.cpp
+src/token.cpp
 
 )
 
 add_executable(test_lexer tests/test_lexer.cpp ${TEST_SOURCE_FILES})
 
-add_executable(test_tokens tests/test_tokens.cpp src/TokenUtils.cpp)
+add_executable(test_tokens tests/test_tokens.cpp src/token.cpp)
 
 add_test(NAME LexerTests COMMAND test_lexer)
 
